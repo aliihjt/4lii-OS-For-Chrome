@@ -49,7 +49,8 @@ def read_message(stream):
 
 
 def write_message(stream, data):
-    raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
+    # ASCII with escapes: always valid for Chrome, even when an answer holds a broken character
+    raw = json.dumps(data).encode("ascii")
     stream.write(struct.pack("=I", len(raw)) + raw)
     stream.flush()
 

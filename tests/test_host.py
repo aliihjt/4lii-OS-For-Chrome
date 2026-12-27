@@ -133,5 +133,19 @@ class Host(unittest.TestCase):
         self.assertIn("این صفحه درباره چیست؟", got["text"])
 
 
+
+class Framing(unittest.TestCase):
+    def test_a_broken_character_still_makes_valid_json(self):
+        import io
+        sys.path.insert(0, os.path.dirname(HOST))
+        try:
+            import host
+        finally:
+            sys.path.pop(0)
+        out = io.BytesIO()
+        host.write_message(out, {"ok": True, "text": "bad \udc81 char, چای"})
+        self.assertEqual(unframe(out.getvalue())["text"], "bad \udc81 char, چای")
+
+
 if __name__ == "__main__":
     unittest.main()
