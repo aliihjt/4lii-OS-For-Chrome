@@ -4,7 +4,7 @@
 A Chrome extension that sums up, translates and explains the page you're reading, or answers your question about it,
 using **your own Claude sign-in** through Claude Code on your computer. You don't need an API key.
 
-<p align="center"><img src="docs/pictures/panel.png" width="320" alt="The Claude panel beside a page"></p>
+<p align="center"><img src="docs/pictures/hero.png" width="820" alt="The Claude panel beside a page, with answers from Claude Code"></p>
 
 ## What it does
 
@@ -45,6 +45,8 @@ panel ──(Chrome native messaging)──▶ helper (host.py) ──▶ claude
 <p align="center"><img src="docs/pictures/start.png" width="560" alt="The 4lii OS start page"></p>
 
 ## Development
+
+`node tools/readme-pictures.mjs` makes the picture at the top, with real answers from Claude Code signed in on your computer.
 
 The extension needs no build step. Run the tests with:
 
