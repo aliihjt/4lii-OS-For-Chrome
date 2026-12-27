@@ -66,5 +66,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./tools/zip.sh
-      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "4lii-OS For Chrome $GITHUB_REF_NAME" --notes-file releases/"${GITHUB_REF_NAME#v}".md
+      - name: Publish the zip (a release made on GitHub's site first only gets the file)
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.zip --title "4lii-OS For Chrome $GITHUB_REF_NAME" --notes-file releases/"${GITHUB_REF_NAME#v}".md
+          fi
         env: {GH_TOKEN: '${{ github.token }}'}
