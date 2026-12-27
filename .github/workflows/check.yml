@@ -1,0 +1,70 @@
+name: Check
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: pip install shellcheck-py
+      - name: Helper and installer tests
+        run: python3 -m unittest discover -s tests -v
+      - name: The whole way in Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node tests/e2e.mjs pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: pictures, path: pictures, if-no-files-found: ignore}
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Helper tests and the PowerShell installer's syntax
+        run: python -m unittest discover -s tests -v
+      - name: Install the helper for real, then remove it
+        shell: pwsh
+        run: |
+          $t = Get-Content extension/helper/install.ps1 -Raw
+          $h = (Get-Content extension/helper/host.py -Raw).TrimEnd("`n")
+          $t.Replace('@@ID@@', 'abcdefghijklmnopabcdefghijklmnop').Replace('@@HOST_PY@@', $h) | Set-Content -Encoding utf8 $env:TEMP\4lii-helper.ps1
+          powershell -ExecutionPolicy Bypass -File $env:TEMP\4lii-helper.ps1
+          $m = (Get-ItemProperty 'HKCU:\Software\Google\Chrome\NativeMessagingHosts\io.github.aliihjt.fourlii_os_for_chrome').'(default)'
+          $j = Get-Content $m -Raw | ConvertFrom-Json
+          if ($j.allowed_origins[0] -ne 'chrome-extension://abcdefghijklmnopabcdefghijklmnop/') { throw 'wrong origin' }
+          $msg = [Text.Encoding]::UTF8.GetBytes('{"kind":"hello"}')
+          $p = New-Object Diagnostics.Process
+          $p.StartInfo.FileName = $j.path; $p.StartInfo.UseShellExecute = $false
+          $p.StartInfo.RedirectStandardInput = $true; $p.StartInfo.RedirectStandardOutput = $true
+          [void]$p.Start()
+          $p.StandardInput.BaseStream.Write([BitConverter]::GetBytes([int]$msg.Length), 0, 4)
+          $p.StandardInput.BaseStream.Write($msg, 0, $msg.Length); $p.StandardInput.Close()
+          $out = $p.StandardOutput.ReadToEnd(); $p.WaitForExit()
+          Write-Host $out
+          if ($out -notmatch '"ok": true') { throw 'the helper did not answer' }
+          powershell -ExecutionPolicy Bypass -File $env:TEMP\4lii-helper.ps1 -Remove
+          if (Test-Path "$env:LOCALAPPDATA\4lii-OS-For-Chrome") { throw 'not removed' }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tools/zip.sh
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "4lii-OS For Chrome $GITHUB_REF_NAME" --notes-file releases/"${GITHUB_REF_NAME#v}".md
+        env: {GH_TOKEN: '${{ github.token }}'}

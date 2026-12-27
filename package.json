@@ -1,0 +1,12 @@
+{
+  "name": "4lii-os-for-chrome",
+  "private": true,
+  "description": "Tests of 4lii-OS For Chrome (the extension itself needs no build).",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

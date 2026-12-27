@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Welcome to 4lii-OS For Chrome</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="pages.css">
+<script src="look.js"></script>
+</head>
+<body>
+<main class="card">
+  <div class="logo"><img src="icon-128.png" alt="">4lii-OS For Chrome</div>
+
+  <section class="step" id="hello" data-step="1">
+    <h1>Claude beside every page</h1>
+    <p class="quiet">From 4lii OS, now in Chrome. Three short steps and it’s ready.</p>
+    <ul class="points">
+      <li><b>Ask about the page you’re reading</b>: sum it up, say it in your language, explain it simply, or ask anything.</li>
+      <li><b>Your own Claude sign-in</b>: the answers come from Claude Code on this computer. No API key, nothing to pay extra.</li>
+      <li><b>A calm start page</b> with your most-visited sites. You can turn it off.</li>
+      <li><b>Private by default</b>: a page is read only when you press a button in the panel.</li>
+    </ul>
+  </section>
+
+  <section class="step needs-pc" id="claude" data-step="2">
+    <h2>1. Get Claude Code</h2>
+    <p>Claude Code is Anthropic’s app that the panel asks. Open <span class="where">a terminal</span>, paste this and press Enter:</p>
+    <div class="cmd"><code id="claude-cmd"></code><button class="btn" id="claude-copy" type="button">Copy</button></div>
+    <p>Then type <code>claude</code>, press Enter and sign in with your Claude account in the browser that opens.</p>
+    <p class="quiet">It needs a paid Claude plan (Pro, Max, Team or Enterprise): the free plan doesn’t include Claude Code. Already have it? Go on.</p>
+  </section>
+
+  <section class="step" id="helper" data-step="3">
+    <h2>2. Install the helper</h2>
+    <p class="needs-pc">A small program that passes your question from Chrome to Claude Code. It installs for you only, without administrator rights.</p>
+    <div class="row needs-pc"><button class="btn main" id="get" type="button">Download the installer</button></div>
+    <div id="run" hidden>
+      <p id="terminal"></p>
+      <div class="cmd"><code id="run-cmd"></code><button class="btn" id="run-copy" type="button">Copy</button></div>
+    </div>
+    <div class="row needs-pc"><button class="btn" id="check" type="button">Check</button></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="step" id="yours" data-step="4">
+    <h2>3. Make it yours</h2>
+    <div class="setting"><div><b>The “In …” button says it in</b><small>Your language for the translation button.</small></div><select id="language" aria-label="Language"></select></div>
+    <div class="setting"><div><b>4lii OS start page</b><small>New tabs show search and your most-visited sites.</small></div><input type="checkbox" id="startpage" aria-label="4lii OS start page"></div>
+    <div class="setting"><div><b>Colour</b></div><div id="colours"></div></div>
+    <p class="quiet">Tip: pin the Claude button. Click the puzzle piece next to the address bar, then the pin beside 4lii-OS For Chrome.</p>
+  </section>
+
+  <nav class="steps">
+    <button class="btn" id="back" type="button">Back</button>
+    <div class="dots" aria-hidden="true"></div>
+    <button class="btn main" id="next" type="button">Next</button>
+  </nav>
+</main>
+<script src="languages.js"></script>
+<script src="engines.js"></script>
+<script src="helper.js"></script>
+<script src="settings.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

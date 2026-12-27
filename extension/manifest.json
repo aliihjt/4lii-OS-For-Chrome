@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "4lii-OS For Chrome",
+  "short_name": "4lii OS",
+  "version": "1.0.0",
+  "description": "Claude beside the page, with your own Claude sign-in through Claude Code, and the 4lii OS start page.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2XNgyDvFc2hs376qHkOltqyuDXfDPCCuASXlO0IHqbR+eQ7TUNqa1fzyvYESJydKk321NsabNZBPtdMhq44eAMzr70HyZeh2DQ/ILDhKPRt0E6caP4ZWyNmkxQaaQJ7FLtiPMxvB9jP44UFekKVQz/RQE5Su2sdkBaKePy2GMlvN1wGWTgLzYBUf3QbesmyW9C1671qDG+bNMbsoiZ03RKgqpZrx81T0pIJqyn1+QQgF0QN+87uQHHDrVjYFRpKaZGPEFTgnrsb38hg3tHqMH2eGKBKnoKqEuG0GB4cOpn4d7WOEaAEQxyj+eJHse9HZQjxcXegf4t7seDLyBtXbSQIDAQAB",
+  "minimum_chrome_version": "120",
+  "icons": {"16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png"},
+  "chrome_url_overrides": {"newtab": "start.html"},
+  "action": {"default_title": "Ask Claude about this page", "default_icon": {"16": "claude-16.png", "32": "claude-32.png"}},
+  "side_panel": {"default_path": "panel.html"},
+  "options_page": "options.html",
+  "background": {"service_worker": "back.js"},
+  "permissions": ["tabs", "sidePanel", "nativeMessaging", "topSites", "storage", "scripting", "contextMenus", "favicon", "downloads"],
+  "host_permissions": ["http://*/*", "https://*/*"]
+}

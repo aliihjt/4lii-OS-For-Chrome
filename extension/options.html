@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>4lii-OS For Chrome: Settings</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="pages.css">
+<script src="look.js"></script>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="logo"><img src="icon-128.png" alt="">4lii-OS For Chrome · Settings</div>
+    <div class="setting"><div><b>The “In …” button says it in</b><small>Your language for the translation button.</small></div><select id="language" aria-label="Language"></select></div>
+    <div class="setting"><div><b>4lii OS start page</b><small>New tabs show search and your most-visited sites.</small></div><input type="checkbox" id="startpage" aria-label="4lii OS start page"></div>
+    <div class="setting"><div><b>Search with</b><small>On the start page.</small></div><select id="engine-pick" aria-label="Search with"></select></div>
+    <div class="setting"><div><b>Colour</b></div><div id="colours"></div></div>
+  </div>
+  <div class="card" style="margin-top: 16px">
+    <h2>The helper</h2>
+    <p class="quiet needs-pc">It passes your questions from Chrome to Claude Code on this computer.</p>
+    <div class="row needs-pc"><button class="btn" id="check" type="button">Check</button><button class="btn" id="get" type="button">Download the installer again</button><a class="btn" href="welcome.html">Open the welcome tour</a></div>
+    <div id="run" hidden>
+      <p id="terminal"></p>
+      <div class="cmd"><code id="run-cmd"></code><button class="btn" id="run-copy" type="button">Copy</button></div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div hidden><code id="claude-cmd"></code><button id="claude-copy" type="button"></button></div>
+    <p class="quiet needs-pc">To remove it, run the same installer with <code>--remove</code> (Windows: <code>-Remove</code>) at the end of the command.</p>
+  </div>
+</main>
+<script src="languages.js"></script>
+<script src="engines.js"></script>
+<script src="helper.js"></script>
+<script src="settings.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
